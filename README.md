@@ -6,7 +6,7 @@ This repo consists in two packages to learn about how to interface ROS 2 and Gaz
 
 - `simple_launch`
 - `slider_publisher`
-- [`pose_to_tf`](https://github.com/oKermorgant/pose_to_tf) for the Turtlebot part
+- [`localization_msgs_tools`](https://github.com/oKermorgant/localization_msgs_tools) for the Turtlebot part
 
 ## Available packages
 

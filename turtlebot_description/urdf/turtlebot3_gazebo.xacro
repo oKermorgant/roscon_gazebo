@@ -124,8 +124,7 @@
       <topic>$(arg prefix)scan</topic>
       <gz_frame_id>$(arg prefix)base_scan</gz_frame_id>
       <update_rate>5</update_rate>
-      <topic>$(arg prefix)scan</topic>
-      <gz_frame_id>$(arg prefix)base_scan</gz_frame_id>
+      <visualize>false</visualize>
       <ray>
         <scan>
           <horizontal>
@@ -164,7 +163,7 @@
               <format>R8G8B8</format>
           </image>
           <clip>
-              <near>0.1</near>
+              <near>0.15</near>
               <far>100</far>
           </clip>
       </camera>

@@ -3,7 +3,7 @@ from simple_launch import SimpleLauncher, GazeboBridge
 sl = SimpleLauncher(use_sim_time=True)
 
 sl.declare_arg('name', 'turtlebot')
-sl.declare_gazebo_axes(x = -1., y = 0., z = .1, yaw = 0.)
+sl.declare_gazebo_axes(x = -0.6, y = -1.21, z = 2.45, yaw = 0.)
 sl.declare_arg('gui', True, description = 'If we want sliders to control the velocity manually')
 sl.declare_arg('gt', True, description = 'If Gazebo should publish the odometry or the ground truth')
 
@@ -28,7 +28,8 @@ def launch_setup():
             # publish ground truth over /tf
             bridges.append(GazeboBridge(f'/model/{name}/pose',
                                      'pose_gt', 'geometry_msgs/Pose', GazeboBridge.gz2ros))
-            sl.node('pose_to_tf', parameters={'child_frame': name + '/base_footprint'})
+            sl.node('localization_msgs_tools',
+                    'pose_to_tf', parameters={'child_frame': name + '/base_footprint'})
         else:
             # just publish odometry
             bridges.append(GazeboBridge(f'/model/{name}/odometry',
@@ -50,7 +51,7 @@ def launch_setup():
         sl.create_gz_bridge(bridges)
         
         if sl.arg('gui'):
-            sl.node('slider_publisher', arguments=[sl.find('roscon_gazebo', 'cmd_vel.yaml')])
+            sl.node('slider_publisher', name = 'cmd_vel', arguments=[sl.find('roscon_gazebo', 'cmd_vel.yaml')])
 
     return sl.launch_description()
 
