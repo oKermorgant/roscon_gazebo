@@ -24,10 +24,7 @@
             args="-topic robot_description -name turret"/>
 
       <!-- Create bridges from already configured file -->
-      <node pkg="ros_gz_bridge" exec="parameter_bridge" name="turret_bridge">
-          <param name="config_file" value="$(find-pkg-share roscon_gazebo)/launch/turret_bridges.yaml"/>
-          <param name="use_sim_time" value="true"/>
-      </node>
+      <ros_gz_bridge bridge_name="turret_bridge" config_file="$(find-pkg-share roscon_gazebo)/launch/turret_bridges.yaml"/>
 
       <!-- Special image bridge -->
       <node pkg="ros_gz_image" exec="image_bridge" name="turret_im_bridge"
