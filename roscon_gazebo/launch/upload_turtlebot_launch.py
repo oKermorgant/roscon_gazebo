@@ -26,7 +26,7 @@ def launch_setup():
         
         if sl.arg('gt'):
             # publish ground truth over /tf
-            bridges.append(GazeboBridge(f'/model/{name}/pose',
+            bridges.append(GazeboBridge(f'/{name}/pose',
                                      'pose_gt', 'geometry_msgs/Pose', GazeboBridge.gz2ros))
             sl.node('localization_msgs_tools',
                     'pose_to_tf', parameters={'child_frame': name + '/base_footprint'})
